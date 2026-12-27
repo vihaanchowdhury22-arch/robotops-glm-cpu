@@ -1,0 +1,147 @@
+name: vlm-train
+on:
+  workflow_dispatch:
+    inputs:
+      model_id:
+        description: "Hugging Face model id"
+        default: "Henard224/UAV-PUR-4B"
+      tag:
+        description: "Short tag for outputs and logs (uavpur4b | miril2b)"
+        default: "uavpur4b"
+      time_budget_min:
+        description: "Training time budget in minutes (saves the adapter when reached)"
+        default: "150"
+      epochs:
+        description: "Epochs"
+        default: "2"
+      grad_accum:
+        description: "Gradient accumulation steps"
+        default: "4"
+      lr:
+        description: "Learning rate"
+        default: "2e-4"
+      max_samples:
+        description: "Train on a random subset of N samples (0 = all)"
+        default: "0"
+      init_adapter:
+        description: "Warm-start adapter folder in the repo (empty = fresh LoRA)"
+        default: ""
+      cpu_load:
+        description: "CPU weight format: 4bit | bfloat16 | float32"
+        default: "4bit"
+      cpu_dtype:
+        description: "4-bit compute dtype on CPU: auto | bfloat16 | float32"
+        default: "auto"
+      grad_checkpoint:
+        description: "Gradient checkpointing: auto | on | off"
+        default: "auto"
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install packages
+        run: |
+          python -m pip install -q --upgrade pip
+          python -m pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q "transformers>=5.12.1" "peft>=0.14.0" "accelerate>=1.0.0" "bitsandbytes>=0.50.0" pillow
+      - name: Environment info
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p results logs
+          { echo "== CPU =="; lscpu | grep -E 'Model name|^CPU\(s\)' | cut -c1-160; echo "== MEM =="; free -h; echo "== DISK =="; df -h .; python -c "import torch, transformers, peft, bitsandbytes; print('torch', torch.__version__); print('transformers', transformers.__version__); print('peft', peft.__version__); print('bitsandbytes', bitsandbytes.__version__); print('avx512_bf16', torch.cpu._is_avx512_bf16_supported())"; } | tee "logs/vlm_env_${TAG}.txt"
+      - name: Fetch RobotOps dataset builder and real frames
+        run: |
+          curl -sL https://github.com/vihaanchowdhury22-arch/robotops-vlm-cpu/archive/refs/heads/main.tar.gz -o /tmp/q.tar.gz
+          mkdir -p /tmp/q && tar xzf /tmp/q.tar.gz -C /tmp/q
+          SRC=$(ls -d /tmp/q/robotops-vlm-cpu-*)
+          mkdir -p finetune
+          cp "$SRC/finetune/build_dataset.py" finetune/
+          cp -r "$SRC/finetune/real_frames" finetune/
+          if [ -d "$SRC/drone-vlm-test" ]; then cp -r "$SRC/drone-vlm-test" .; fi
+          ls finetune/real_frames | wc -l
+      - name: Build dataset
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -o pipefail
+          if [ -f drone-vlm-test/labels.json ] && [ -d drone-vlm-test/frames ]; then
+            python -u finetune/build_dataset.py --drone-test drone-vlm-test --real-augs 5 --out dataset 2>&1 | tee "logs/vlm_build_${TAG}.txt"
+          else
+            python -u finetune/build_dataset.py --real-augs 5 --out dataset 2>&1 | tee "logs/vlm_build_${TAG}.txt"
+          fi
+      - name: Train LoRA (4-bit QLoRA on CPU)
+        env:
+          TORCH_THREADS: "4"
+          MODEL_ID: ${{ inputs.model_id }}
+          TAG: ${{ inputs.tag }}
+          EPOCHS: ${{ inputs.epochs }}
+          GRAD_ACCUM: ${{ inputs.grad_accum }}
+          LR: ${{ inputs.lr }}
+          MAX_SAMPLES: ${{ inputs.max_samples }}
+          INIT_ADAPTER: ${{ inputs.init_adapter }}
+          TIME_BUDGET: ${{ inputs.time_budget_min }}
+          CPU_LOAD: ${{ inputs.cpu_load }}
+          CPU_DTYPE: ${{ inputs.cpu_dtype }}
+          GRAD_CHECKPOINT: ${{ inputs.grad_checkpoint }}
+        run: |
+          set -o pipefail
+          OUT_DIR="outputs/${TAG}-lora"
+          EXTRA=""
+          if [ -n "$INIT_ADAPTER" ]; then
+            cat "$INIT_ADAPTER"/adapter_model.safetensors.part-* > "$INIT_ADAPTER"/adapter_model.safetensors 2>/dev/null || true
+            EXTRA="--init-adapter $INIT_ADAPTER"
+          fi
+          if [ "$MAX_SAMPLES" != "0" ] && [ -n "$MAX_SAMPLES" ]; then EXTRA="$EXTRA --max-samples $MAX_SAMPLES"; fi
+          python -u finetune/vlm/train_vlm.py \
+            --data dataset/dataset_train.jsonl \
+            --model "$MODEL_ID" --tag "$TAG" --output "$OUT_DIR" \
+            --epochs "$EPOCHS" --grad-accum "$GRAD_ACCUM" --lr "$LR" \
+            --lora-r 16 --lora-alpha 32 \
+            --save-steps 20 --logging-steps 1 \
+            --device cpu --cpu-load "$CPU_LOAD" --cpu-dtype "$CPU_DTYPE" \
+            --grad-checkpoint "$GRAD_CHECKPOINT" --threads 4 \
+            --time-budget-min "$TIME_BUDGET" $EXTRA 2>&1 | tee "logs/train_vlm_${TAG}.txt"
+      - name: Commit adapter (split parts under 100 MB) and logs
+        if: always()
+        env:
+          TAG: ${{ inputs.tag }}
+          MODEL_ID: ${{ inputs.model_id }}
+        run: |
+          set -e
+          OUT_DIR="outputs/${TAG}-lora"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf "$OUT_DIR"/checkpoint-*
+          rm -f "$OUT_DIR"/adapter_model.safetensors.part-*
+          if [ -f "$OUT_DIR/adapter_model.safetensors" ]; then
+            split -b 80m -d "$OUT_DIR/adapter_model.safetensors" "$OUT_DIR/adapter_model.safetensors.part-"
+            rm "$OUT_DIR/adapter_model.safetensors"
+            printf '%s\n' \
+              "LoRA adapter for ${MODEL_ID} (split parts; GitHub rejects files over 100 MB)." \
+              "Rejoin first, then load with peft on top of ${MODEL_ID}:" \
+              "  cat adapter_model.safetensors.part-* > adapter_model.safetensors" \
+              "  python finetune/vlm/evaluate_vlm.py --data dataset/dataset_heldout.jsonl --model ${MODEL_ID} --adapter ${OUT_DIR} --out results/${TAG}_tuned_heldout.json" \
+              > "$OUT_DIR/HOW_TO_LOAD.txt"
+          else
+            echo "No adapter saved;" > "$OUT_DIR/HOW_TO_LOAD.txt"
+          fi
+          git add -f "$OUT_DIR" "logs/train_vlm_${TAG}.txt" "logs/vlm_env_${TAG}.txt" "logs/vlm_build_${TAG}.txt" dataset/stats.json || true
+          git commit -m "vlm train ${TAG} results [skip ci]" || true
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then
+              echo "Pushed adapter and logs."
+              break
+            fi
+            git rebase --abort || true
+            echo "Push attempt $i failed; retrying."
+            sleep 15
+          done
+          git status --short | head -20

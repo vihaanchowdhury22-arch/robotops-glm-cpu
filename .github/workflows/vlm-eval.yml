@@ -1,0 +1,128 @@
+name: vlm-eval
+on:
+  workflow_dispatch:
+    inputs:
+      model_id:
+        description: "Hugging Face model id"
+        default: "Henard224/UAV-PUR-4B"
+      tag:
+        description: "Short tag (uavpur4b | miril2b)"
+        default: "uavpur4b"
+      which:
+        description: "Which model: base | tuned | all"
+        default: "all"
+      split:
+        description: "Which split: heldout | benchmark | both"
+        default: "heldout"
+      adapter_dir:
+        description: "Adapter folder (empty = outputs/<tag>-lora)"
+        default: ""
+      time_budget_min:
+        description: "Per-evaluation time budget in minutes (partial results are saved)"
+        default: "40"
+      cpu_load:
+        description: "CPU weight format: 4bit | bfloat16 | float32"
+        default: "4bit"
+      dtype:
+        description: "4-bit compute dtype on CPU: auto | bfloat16 | float32"
+        default: "auto"
+permissions:
+  contents: write
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install packages
+        run: |
+          python -m pip install -q --upgrade pip
+          python -m pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q "transformers>=5.12.1" "peft>=0.14.0" "accelerate>=1.0.0" "bitsandbytes>=0.50.0" pillow
+      - name: Fetch RobotOps dataset builder and real frames
+        run: |
+          mkdir -p results logs
+          curl -sL https://github.com/vihaanchowdhury22-arch/robotops-vlm-cpu/archive/refs/heads/main.tar.gz -o /tmp/q.tar.gz
+          mkdir -p /tmp/q && tar xzf /tmp/q.tar.gz -C /tmp/q
+          SRC=$(ls -d /tmp/q/robotops-vlm-cpu-*)
+          mkdir -p finetune
+          cp "$SRC/finetune/build_dataset.py" finetune/
+          cp -r "$SRC/finetune/real_frames" finetune/
+          if [ -d "$SRC/drone-vlm-test" ]; then cp -r "$SRC/drone-vlm-test" .; fi
+      - name: Build dataset
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -o pipefail
+          if [ -f drone-vlm-test/labels.json ] && [ -d drone-vlm-test/frames ]; then
+            python -u finetune/build_dataset.py --drone-test drone-vlm-test --real-augs 5 --out dataset 2>&1 | tee "logs/vlm_build_${TAG}.txt"
+          else
+            python -u finetune/build_dataset.py --real-augs 5 --out dataset 2>&1 | tee "logs/vlm_build_${TAG}.txt"
+          fi
+      - name: Evaluate (resumable, partial results saved after every frame)
+        env:
+          MODEL_ID: ${{ inputs.model_id }}
+          TAG: ${{ inputs.tag }}
+          WHICH: ${{ inputs.which }}
+          SPLIT: ${{ inputs.split }}
+          ADAPTER_DIR: ${{ inputs.adapter_dir }}
+          BUDGET: ${{ inputs.time_budget_min }}
+          CPU_LOAD: ${{ inputs.cpu_load }}
+          DTYPE: ${{ inputs.dtype }}
+        run: |
+          set -o pipefail
+          if [ -z "$ADAPTER_DIR" ]; then ADAPTER_DIR="outputs/${TAG}-lora"; fi
+          if [ -f "$ADAPTER_DIR/adapter_model.safetensors.part-00" ] && [ ! -f "$ADAPTER_DIR/adapter_model.safetensors" ]; then
+            cat "$ADAPTER_DIR"/adapter_model.safetensors.part-* > "$ADAPTER_DIR"/adapter_model.safetensors
+          fi
+          run_one() {
+            local label="$1" data="$2" out="$3" adapter="$4"
+            if [ -s "$data" ]; then
+              local extra=""
+              if [ -n "$adapter" ]; then extra="--adapter $adapter"; fi
+              : > "logs/eval_vlm_${TAG}_${label}_$(basename "$out").txt"
+              python -u finetune/vlm/evaluate_vlm.py \
+                --data "$data" --model "$MODEL_ID" --out "$out" $extra \
+                --device cpu --cpu-load "$CPU_LOAD" --dtype "$DTYPE" --threads 4 \
+                --time-budget-min "$BUDGET" --skip-done 2>&1 | tee -a "logs/eval_vlm_${TAG}_${label}_$(basename "$out").txt" || true
+            else
+              echo "skip: $data is empty or missing"
+            fi
+          }
+          if [ "$WHICH" = "all" ] || [ "$WHICH" = "base" ]; then
+            if [ "$SPLIT" = "heldout" ] || [ "$SPLIT" = "both" ]; then
+              run_one base dataset/dataset_heldout.jsonl "results/${TAG}_base_heldout.json" ""
+            fi
+            if [ "$SPLIT" = "benchmark" ] || [ "$SPLIT" = "both" ]; then
+              run_one base dataset/benchmark.jsonl "results/${TAG}_base_benchmark.json" ""
+            fi
+          fi
+          if [ "$WHICH" = "all" ] || [ "$WHICH" = "tuned" ]; then
+            if [ "$SPLIT" = "heldout" ] || [ "$SPLIT" = "both" ]; then
+              run_one tuned dataset/dataset_heldout.jsonl "results/${TAG}_tuned_heldout.json" "$ADAPTER_DIR"
+            fi
+            if [ "$SPLIT" = "benchmark" ] || [ "$SPLIT" = "both" ]; then
+              run_one tuned dataset/benchmark.jsonl "results/${TAG}_tuned_benchmark.json" "$ADAPTER_DIR"
+            fi
+          fi
+          rm -f "$ADAPTER_DIR/adapter_model.safetensors"
+      - name: Commit results
+        if: always()
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "results/${TAG}_"*.json "logs/eval_vlm_${TAG}_"*.txt "logs/vlm_build_${TAG}.txt" dataset/stats.json || true
+          git commit -m "vlm eval ${TAG} results [skip ci]" || true
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then
+              echo "Pushed eval results."
+              break
+            fi
+            git rebase --abort || true
+            sleep 15
+          done

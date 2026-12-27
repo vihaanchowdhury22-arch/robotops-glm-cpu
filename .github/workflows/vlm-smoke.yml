@@ -1,0 +1,92 @@
+name: vlm-smoke
+on:
+  workflow_dispatch:
+    inputs:
+      model_id:
+        description: "Hugging Face model id"
+        default: "Henard224/UAV-PUR-4B"
+      tag:
+        description: "Short tag for logs (uavpur4b | miril2b)"
+        default: "uavpur4b"
+      cpu_load:
+        description: "CPU weight format: 4bit | bfloat16 | float32"
+        default: "4bit"
+      cpu_dtype:
+        description: "4-bit compute dtype on CPU: auto | bfloat16 | float32"
+        default: "auto"
+      grad_checkpoint:
+        description: "Gradient checkpointing: auto | on | off"
+        default: "auto"
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install packages
+        run: |
+          python -m pip install -q --upgrade pip
+          python -m pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q "transformers>=5.12.1" "peft>=0.14.0" "accelerate>=1.0.0" "bitsandbytes>=0.50.0" pillow
+      - name: Environment info
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p results logs
+          { echo "== CPU =="; lscpu | grep -E 'Model name|^CPU\(s\)' | cut -c1-160; echo "== MEM =="; free -h; echo "== DISK =="; df -h .; python -c "import torch, transformers, peft, bitsandbytes; print('torch', torch.__version__); print('transformers', transformers.__version__); print('peft', peft.__version__); print('bitsandbytes', bitsandbytes.__version__); print('avx512_bf16', torch.cpu._is_avx512_bf16_supported())"; } | tee "logs/vlm_env_${TAG}.txt"
+      - name: Fetch RobotOps dataset builder and real frames
+        run: |
+          curl -sL https://github.com/vihaanchowdhury22-arch/robotops-vlm-cpu/archive/refs/heads/main.tar.gz -o /tmp/q.tar.gz
+          mkdir -p /tmp/q && tar xzf /tmp/q.tar.gz -C /tmp/q
+          SRC=$(ls -d /tmp/q/robotops-vlm-cpu-*)
+          mkdir -p finetune
+          cp "$SRC/finetune/build_dataset.py" finetune/
+          cp -r "$SRC/finetune/real_frames" finetune/
+          if [ -d "$SRC/drone-vlm-test" ]; then cp -r "$SRC/drone-vlm-test" .; fi
+          ls finetune/real_frames | wc -l
+      - name: Build dataset
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -o pipefail
+          if [ -f drone-vlm-test/labels.json ] && [ -d drone-vlm-test/frames ]; then
+            python -u finetune/build_dataset.py --drone-test drone-vlm-test --real-augs 5 --out dataset 2>&1 | tee "logs/vlm_build_${TAG}.txt"
+          else
+            python -u finetune/build_dataset.py --real-augs 5 --out dataset 2>&1 | tee "logs/vlm_build_${TAG}.txt"
+          fi
+      - name: Smoke benchmark (load, 1 train step, 1 generation)
+        env:
+          TORCH_THREADS: "4"
+          MODEL_ID: ${{ inputs.model_id }}
+          TAG: ${{ inputs.tag }}
+          CPU_LOAD: ${{ inputs.cpu_load }}
+          CPU_DTYPE: ${{ inputs.cpu_dtype }}
+          GRAD_CHECKPOINT: ${{ inputs.grad_checkpoint }}
+        run: |
+          set -o pipefail
+          python -u finetune/vlm/bench_vlm.py \
+            --model "$MODEL_ID" \
+            --device cpu --cpu-load "$CPU_LOAD" --cpu-dtype "$CPU_DTYPE" \
+            --grad-checkpoint "$GRAD_CHECKPOINT" --threads 4 2>&1 | tee "logs/vlm_bench_${TAG}.txt"
+      - name: Commit logs
+        if: always()
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "logs/vlm_bench_${TAG}.txt" "logs/vlm_env_${TAG}.txt" "logs/vlm_build_${TAG}.txt" dataset/stats.json || true
+          git commit -m "vlm smoke ${TAG} [skip ci]" || true
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then
+              echo "Pushed smoke logs."
+              break
+            fi
+            git rebase --abort || true
+            sleep 10
+          done

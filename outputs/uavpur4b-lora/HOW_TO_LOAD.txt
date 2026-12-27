@@ -1,0 +1,4 @@
+LoRA adapter for Henard224/UAV-PUR-4B (split parts; GitHub rejects files over 100 MB).
+Rejoin first, then load with peft on top of Henard224/UAV-PUR-4B:
+  cat adapter_model.safetensors.part-* > adapter_model.safetensors
+  python finetune/vlm/evaluate_vlm.py --data dataset/dataset_heldout.jsonl --model Henard224/UAV-PUR-4B --adapter outputs/uavpur4b-lora --out results/uavpur4b_tuned_heldout.json

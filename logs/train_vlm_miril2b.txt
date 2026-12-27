@@ -1,0 +1,109 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2023.30it/s]
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:19<00:39, 19.70s/it]Fetching 3 files:  67%|██████▋   | 2/3 [00:50<00:26, 26.40s/it]Fetching 3 files: 100%|██████████| 3/3 [00:56<00:00, 16.81s/it]Fetching 3 files: 100%|██████████| 3/3 [00:56<00:00, 18.73s/it]
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]Loading weights:   1%|          | 15/1951 [00:00<00:16, 118.03it/s]Loading weights:   3%|▎         | 60/1951 [00:00<00:06, 284.84it/s]Loading weights:   5%|▍         | 90/1951 [00:00<00:08, 217.37it/s]Loading weights:   7%|▋         | 132/1951 [00:00<00:06, 267.41it/s]Loading weights:   9%|▉         | 181/1951 [00:00<00:05, 333.22it/s]Loading weights:  11%|█         | 217/1951 [00:00<00:05, 327.01it/s]Loading weights:  13%|█▎        | 256/1951 [00:00<00:04, 344.79it/s]Loading weights:  16%|█▌        | 308/1951 [00:00<00:04, 390.54it/s]Loading weights:  18%|█▊        | 349/1951 [00:01<00:04, 364.93it/s]Loading weights:  20%|█▉        | 387/1951 [00:01<00:04, 348.57it/s]Loading weights:  22%|██▏       | 437/1951 [00:01<00:03, 384.56it/s]Loading weights:  24%|██▍       | 477/1951 [00:01<00:03, 384.10it/s]Loading weights:  26%|██▋       | 517/1951 [00:01<00:03, 363.16it/s]Loading weights:  29%|██▉       | 566/1951 [00:01<00:03, 394.40it/s]Loading weights:  32%|███▏      | 618/1951 [00:01<00:03, 427.81it/s]Loading weights:  34%|███▍      | 662/1951 [00:01<00:03, 399.38it/s]Loading weights:  36%|███▌      | 703/1951 [00:01<00:03, 373.57it/s]Loading weights:  39%|███▊      | 752/1951 [00:02<00:02, 402.00it/s]Loading weights:  41%|████      | 794/1951 [00:03<00:10, 111.99it/s]Loading weights:  42%|████▏     | 824/1951 [00:03<00:11, 95.94it/s] Loading weights:  43%|████▎     | 847/1951 [00:04<00:16, 66.30it/s]Loading weights:  44%|████▍     | 864/1951 [00:04<00:17, 61.33it/s]Loading weights:  45%|████▌     | 878/1951 [00:05<00:18, 59.52it/s]Loading weights:  46%|████▌     | 889/1951 [00:05<00:17, 61.63it/s]Loading weights:  46%|████▌     | 899/1951 [00:05<00:20, 51.70it/s]Loading weights:  47%|████▋     | 911/1951 [00:05<00:18, 55.50it/s]Loading weights:  47%|████▋     | 919/1951 [00:05<00:20, 51.19it/s]Loading weights:  47%|████▋     | 926/1951 [00:06<00:20, 50.66it/s]Loading weights:  48%|████▊     | 932/1951 [00:06<00:27, 36.98it/s]Loading weights:  48%|████▊     | 945/1951 [00:06<00:21, 45.94it/s]Loading weights:  49%|████▊     | 951/1951 [00:06<00:24, 41.51it/s]Loading weights:  49%|████▉     | 962/1951 [00:06<00:20, 47.76it/s]Loading weights:  50%|████▉     | 968/1951 [00:07<00:23, 41.65it/s]Loading weights:  50%|█████     | 979/1951 [00:07<00:19, 48.65it/s]Loading weights:  50%|█████     | 985/1951 [00:07<00:23, 41.33it/s]Loading weights:  51%|█████     | 996/1951 [00:07<00:19, 48.84it/s]Loading weights:  51%|█████▏    | 1002/1951 [00:07<00:22, 41.91it/s]Loading weights:  52%|█████▏    | 1009/1951 [00:08<00:21, 44.14it/s]Loading weights:  52%|█████▏    | 1014/1951 [00:08<00:34, 26.98it/s]Loading weights:  52%|█████▏    | 1018/1951 [00:08<00:37, 24.62it/s]Loading weights:  53%|█████▎    | 1027/1951 [00:08<00:33, 27.61it/s]Loading weights:  53%|█████▎    | 1031/1951 [00:09<00:45, 20.04it/s]Loading weights:  53%|█████▎    | 1041/1951 [00:09<00:37, 24.41it/s]Loading weights:  54%|█████▎    | 1044/1951 [00:10<00:50, 18.12it/s]Loading weights:  54%|█████▍    | 1055/1951 [00:10<00:37, 24.21it/s]Loading weights:  54%|█████▍    | 1058/1951 [00:10<00:49, 17.88it/s]Loading weights:  55%|█████▍    | 1069/1951 [00:11<00:37, 23.80it/s]Loading weights:  55%|█████▍    | 1072/1951 [00:11<00:48, 17.98it/s]Loading weights:  55%|█████▌    | 1080/1951 [00:11<00:37, 23.24it/s]Loading weights:  56%|█████▌    | 1084/1951 [00:12<00:47, 18.27it/s]Loading weights:  56%|█████▌    | 1087/1951 [00:12<00:49, 17.35it/s]Loading weights:  56%|█████▌    | 1097/1951 [00:12<00:36, 23.25it/s]Loading weights:  56%|█████▋    | 1100/1951 [00:12<00:52, 16.30it/s]Loading weights:  57%|█████▋    | 1111/1951 [00:13<00:39, 21.02it/s]Loading weights:  57%|█████▋    | 1114/1951 [00:13<00:53, 15.62it/s]Loading weights:  58%|█████▊    | 1125/1951 [00:14<00:38, 21.62it/s]Loading weights:  58%|█████▊    | 1128/1951 [00:14<00:49, 16.77it/s]Loading weights:  58%|█████▊    | 1139/1951 [00:14<00:35, 22.86it/s]Loading weights:  59%|█████▊    | 1142/1951 [00:15<00:47, 17.18it/s]Loading weights:  59%|█████▉    | 1150/1951 [00:15<00:34, 23.12it/s]Loading weights:  59%|█████▉    | 1154/1951 [00:15<00:43, 18.31it/s]Loading weights:  59%|█████▉    | 1157/1951 [00:15<00:46, 16.94it/s]Loading weights:  60%|█████▉    | 1167/1951 [00:16<00:34, 22.78it/s]Loading weights:  60%|█████▉    | 1170/1951 [00:16<00:45, 17.05it/s]Loading weights:  61%|██████    | 1181/1951 [00:16<00:33, 23.31it/s]Loading weights:  61%|██████    | 1184/1951 [00:17<00:45, 17.01it/s]Loading weights:  61%|██████▏   | 1195/1951 [00:17<00:32, 23.11it/s]Loading weights:  61%|██████▏   | 1198/1951 [00:17<00:43, 17.20it/s]Loading weights:  62%|██████▏   | 1209/1951 [00:18<00:32, 23.16it/s]Loading weights:  62%|██████▏   | 1212/1951 [00:18<00:41, 17.65it/s]Loading weights:  63%|██████▎   | 1220/1951 [00:18<00:31, 23.54it/s]Loading weights:  63%|██████▎   | 1224/1951 [00:19<00:41, 17.69it/s]Loading weights:  63%|██████▎   | 1227/1951 [00:19<00:42, 16.92it/s]Loading weights:  63%|██████▎   | 1237/1951 [00:19<00:31, 22.87it/s]Loading weights:  64%|██████▎   | 1240/1951 [00:20<00:43, 16.40it/s]Loading weights:  64%|██████▍   | 1251/1951 [00:20<00:30, 23.05it/s]Loading weights:  64%|██████▍   | 1254/1951 [00:20<00:40, 17.38it/s]Loading weights:  65%|██████▍   | 1265/1951 [00:21<00:29, 23.55it/s]Loading weights:  65%|██████▍   | 1268/1951 [00:21<00:39, 17.35it/s]Loading weights:  66%|██████▌   | 1279/1951 [00:21<00:28, 23.50it/s]Loading weights:  66%|██████▌   | 1282/1951 [00:22<00:38, 17.51it/s]Loading weights:  66%|██████▌   | 1290/1951 [00:22<00:28, 23.43it/s]Loading weights:  66%|██████▋   | 1294/1951 [00:22<00:27, 24.12it/s]Loading weights:  69%|██████▊   | 1338/1951 [00:22<00:07, 85.78it/s]Loading weights:  71%|███████   | 1389/1951 [00:22<00:03, 155.25it/s]Loading weights:  75%|███████▍  | 1455/1951 [00:22<00:01, 252.63it/s]Loading weights:  77%|███████▋  | 1502/1951 [00:22<00:01, 299.14it/s]Loading weights:  79%|███████▉  | 1550/1951 [00:22<00:01, 341.89it/s]Loading weights:  82%|████████▏ | 1594/1951 [00:23<00:00, 366.47it/s]Loading weights:  85%|████████▍ | 1655/1951 [00:23<00:00, 400.41it/s]Loading weights:  87%|████████▋ | 1707/1951 [00:23<00:00, 412.49it/s]Loading weights:  90%|████████▉ | 1753/1951 [00:23<00:00, 424.60it/s]Loading weights:  92%|█████████▏| 1799/1951 [00:23<00:00, 433.08it/s]Loading weights:  96%|█████████▌| 1865/1951 [00:23<00:00, 491.54it/s]Loading weights:  98%|█████████▊| 1917/1951 [00:23<00:00, 475.83it/s]Loading weights: 100%|██████████| 1951/1951 [00:23<00:00, 82.06it/s] 
+loaded with AutoModelForMultimodalLM (attn=eager)
+device=cpu | family=gemma4 | weights=4-bit NF4 | compute=torch.bfloat16 | load=81.4s | peak_ram=7.23 GB | threads=4
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/peft/utils/other.py:215: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v1.2. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(
+LoRA target modules: 205; first=['model.language_model.layers.0.self_attn.q_proj', 'model.language_model.layers.0.self_attn.k_proj', 'model.language_model.layers.0.self_attn.v_proj']; last=['model.language_model.layers.34.mlp.gate_proj', 'model.language_model.layers.34.mlp.up_proj', 'model.language_model.layers.34.mlp.down_proj']
+trainable params: 24,158,208 || all params: 5,128,455,712 || trainable%: 0.4711
+tag=miril2b | train samples=348 | opt steps/epoch=87 | total opt steps=174 | epochs=2.0 | grad_accum=4 | grad_checkpointing=True | lr=0.0002
+step 1/174 | epoch 0.011 | loss 0.7086 | lr 4.00e-05 | 24.3s/micro-step | peak_ram 14.7 GB
+step 2/174 | epoch 0.023 | loss 0.4851 | lr 8.00e-05 | 24.7s/micro-step | peak_ram 14.7 GB
+step 3/174 | epoch 0.034 | loss 0.4358 | lr 1.20e-04 | 24.7s/micro-step | peak_ram 14.7 GB
+step 4/174 | epoch 0.046 | loss 0.6837 | lr 1.60e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 5/174 | epoch 0.057 | loss 0.1759 | lr 2.00e-04 | 25.1s/micro-step | peak_ram 14.7 GB
+step 6/174 | epoch 0.069 | loss 0.1627 | lr 2.00e-04 | 24.2s/micro-step | peak_ram 14.7 GB
+step 7/174 | epoch 0.080 | loss 0.1332 | lr 2.00e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+step 8/174 | epoch 0.092 | loss 0.3970 | lr 2.00e-04 | 24.5s/micro-step | peak_ram 14.7 GB
+step 9/174 | epoch 0.103 | loss 0.1887 | lr 2.00e-04 | 25.1s/micro-step | peak_ram 14.7 GB
+step 10/174 | epoch 0.115 | loss 0.1324 | lr 2.00e-04 | 24.0s/micro-step | peak_ram 14.7 GB
+step 11/174 | epoch 0.126 | loss 0.0397 | lr 2.00e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 12/174 | epoch 0.138 | loss 0.1388 | lr 1.99e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 13/174 | epoch 0.149 | loss 0.0852 | lr 1.99e-04 | 24.1s/micro-step | peak_ram 14.7 GB
+step 14/174 | epoch 0.161 | loss 0.0692 | lr 1.99e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+step 15/174 | epoch 0.172 | loss 0.0367 | lr 1.99e-04 | 24.5s/micro-step | peak_ram 14.7 GB
+step 16/174 | epoch 0.184 | loss 0.0560 | lr 1.98e-04 | 24.5s/micro-step | peak_ram 14.7 GB
+step 17/174 | epoch 0.195 | loss 0.0934 | lr 1.98e-04 | 24.6s/micro-step | peak_ram 14.7 GB
+step 18/174 | epoch 0.207 | loss 0.0297 | lr 1.98e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+step 19/174 | epoch 0.218 | loss 0.0694 | lr 1.97e-04 | 24.5s/micro-step | peak_ram 14.7 GB
+step 20/174 | epoch 0.230 | loss 0.0233 | lr 1.97e-04 | 24.0s/micro-step | peak_ram 14.7 GB
+Saved LoRA adapter to outputs/miril2b-lora (peak_ram=14.7 GB)
+step 21/174 | epoch 0.241 | loss 0.0231 | lr 1.96e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 22/174 | epoch 0.253 | loss 0.0895 | lr 1.96e-04 | 24.5s/micro-step | peak_ram 14.7 GB
+step 23/174 | epoch 0.264 | loss 0.0732 | lr 1.95e-04 | 25.3s/micro-step | peak_ram 14.7 GB
+step 24/174 | epoch 0.276 | loss 0.4415 | lr 1.94e-04 | 24.9s/micro-step | peak_ram 14.7 GB
+step 25/174 | epoch 0.287 | loss 0.4276 | lr 1.94e-04 | 24.5s/micro-step | peak_ram 14.7 GB
+step 26/174 | epoch 0.299 | loss 0.0909 | lr 1.93e-04 | 25.0s/micro-step | peak_ram 14.7 GB
+step 27/174 | epoch 0.310 | loss 0.0156 | lr 1.92e-04 | 24.6s/micro-step | peak_ram 14.7 GB
+step 28/174 | epoch 0.322 | loss 0.0301 | lr 1.92e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+step 29/174 | epoch 0.333 | loss 0.1473 | lr 1.91e-04 | 22.9s/micro-step | peak_ram 14.7 GB
+step 30/174 | epoch 0.345 | loss 0.0496 | lr 1.90e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 31/174 | epoch 0.356 | loss 0.0567 | lr 1.89e-04 | 25.1s/micro-step | peak_ram 14.7 GB
+step 32/174 | epoch 0.368 | loss 0.0681 | lr 1.89e-04 | 24.7s/micro-step | peak_ram 14.7 GB
+step 33/174 | epoch 0.379 | loss 0.0590 | lr 1.88e-04 | 25.0s/micro-step | peak_ram 14.7 GB
+step 34/174 | epoch 0.391 | loss 0.0276 | lr 1.87e-04 | 25.3s/micro-step | peak_ram 14.7 GB
+step 35/174 | epoch 0.402 | loss 0.1125 | lr 1.86e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 36/174 | epoch 0.414 | loss 0.0944 | lr 1.85e-04 | 25.2s/micro-step | peak_ram 14.7 GB
+step 37/174 | epoch 0.425 | loss 0.0691 | lr 1.84e-04 | 23.3s/micro-step | peak_ram 14.7 GB
+step 38/174 | epoch 0.437 | loss 0.0216 | lr 1.83e-04 | 25.0s/micro-step | peak_ram 14.7 GB
+step 39/174 | epoch 0.448 | loss 0.0225 | lr 1.82e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+step 40/174 | epoch 0.460 | loss 0.0171 | lr 1.81e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+Saved LoRA adapter to outputs/miril2b-lora (peak_ram=14.7 GB)
+step 41/174 | epoch 0.471 | loss 0.0361 | lr 1.80e-04 | 24.8s/micro-step | peak_ram 14.7 GB
+step 42/174 | epoch 0.483 | loss 0.0430 | lr 1.78e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 43/174 | epoch 0.494 | loss 0.0249 | lr 1.77e-04 | 25.2s/micro-step | peak_ram 14.7 GB
+step 44/174 | epoch 0.506 | loss 0.0738 | lr 1.76e-04 | 23.9s/micro-step | peak_ram 14.7 GB
+step 45/174 | epoch 0.517 | loss 0.1282 | lr 1.75e-04 | 24.8s/micro-step | peak_ram 14.7 GB
+step 46/174 | epoch 0.529 | loss 0.0270 | lr 1.74e-04 | 24.8s/micro-step | peak_ram 14.7 GB
+step 47/174 | epoch 0.540 | loss 0.0855 | lr 1.72e-04 | 25.6s/micro-step | peak_ram 14.7 GB
+step 48/174 | epoch 0.552 | loss 0.0214 | lr 1.71e-04 | 24.2s/micro-step | peak_ram 14.7 GB
+step 49/174 | epoch 0.563 | loss 0.0742 | lr 1.70e-04 | 24.2s/micro-step | peak_ram 14.7 GB
+step 50/174 | epoch 0.575 | loss 0.0866 | lr 1.68e-04 | 24.8s/micro-step | peak_ram 14.7 GB
+step 51/174 | epoch 0.586 | loss 0.0573 | lr 1.67e-04 | 25.1s/micro-step | peak_ram 14.7 GB
+step 52/174 | epoch 0.598 | loss 0.0432 | lr 1.66e-04 | 25.2s/micro-step | peak_ram 14.7 GB
+step 53/174 | epoch 0.609 | loss 0.0138 | lr 1.64e-04 | 24.5s/micro-step | peak_ram 14.7 GB
+step 54/174 | epoch 0.621 | loss 0.0845 | lr 1.63e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+step 55/174 | epoch 0.632 | loss 0.0211 | lr 1.61e-04 | 24.5s/micro-step | peak_ram 14.7 GB
+step 56/174 | epoch 0.644 | loss 0.0273 | lr 1.60e-04 | 24.9s/micro-step | peak_ram 14.7 GB
+step 57/174 | epoch 0.655 | loss 0.0704 | lr 1.58e-04 | 25.1s/micro-step | peak_ram 14.7 GB
+step 58/174 | epoch 0.667 | loss 0.0064 | lr 1.57e-04 | 24.6s/micro-step | peak_ram 14.7 GB
+step 59/174 | epoch 0.678 | loss 0.0192 | lr 1.55e-04 | 25.6s/micro-step | peak_ram 14.7 GB
+step 60/174 | epoch 0.690 | loss 0.0125 | lr 1.54e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+Saved LoRA adapter to outputs/miril2b-lora (peak_ram=14.7 GB)
+step 61/174 | epoch 0.701 | loss 0.0553 | lr 1.52e-04 | 24.9s/micro-step | peak_ram 14.7 GB
+step 62/174 | epoch 0.713 | loss 0.0416 | lr 1.51e-04 | 24.9s/micro-step | peak_ram 14.7 GB
+step 63/174 | epoch 0.724 | loss 0.0348 | lr 1.49e-04 | 24.8s/micro-step | peak_ram 14.7 GB
+step 64/174 | epoch 0.736 | loss 0.0574 | lr 1.47e-04 | 23.7s/micro-step | peak_ram 14.7 GB
+step 65/174 | epoch 0.747 | loss 0.0085 | lr 1.46e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+step 66/174 | epoch 0.759 | loss 0.0249 | lr 1.44e-04 | 25.0s/micro-step | peak_ram 14.7 GB
+step 67/174 | epoch 0.770 | loss 0.0244 | lr 1.42e-04 | 25.2s/micro-step | peak_ram 14.7 GB
+step 68/174 | epoch 0.782 | loss 0.0513 | lr 1.41e-04 | 24.8s/micro-step | peak_ram 14.7 GB
+step 69/174 | epoch 0.793 | loss 0.0254 | lr 1.39e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+step 70/174 | epoch 0.805 | loss 0.0178 | lr 1.37e-04 | 24.7s/micro-step | peak_ram 14.7 GB
+step 71/174 | epoch 0.816 | loss 0.0130 | lr 1.35e-04 | 25.0s/micro-step | peak_ram 14.7 GB
+step 72/174 | epoch 0.828 | loss 0.0191 | lr 1.34e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 73/174 | epoch 0.839 | loss 0.0020 | lr 1.32e-04 | 26.0s/micro-step | peak_ram 14.7 GB
+step 74/174 | epoch 0.851 | loss 0.0064 | lr 1.30e-04 | 25.0s/micro-step | peak_ram 14.7 GB
+step 75/174 | epoch 0.862 | loss 0.0011 | lr 1.28e-04 | 24.2s/micro-step | peak_ram 14.7 GB
+step 76/174 | epoch 0.874 | loss 0.0467 | lr 1.27e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+step 77/174 | epoch 0.885 | loss 0.0176 | lr 1.25e-04 | 25.0s/micro-step | peak_ram 14.7 GB
+step 78/174 | epoch 0.897 | loss 0.0870 | lr 1.23e-04 | 24.7s/micro-step | peak_ram 14.7 GB
+step 79/174 | epoch 0.908 | loss 0.0406 | lr 1.21e-04 | 23.5s/micro-step | peak_ram 14.7 GB
+step 80/174 | epoch 0.920 | loss 0.0070 | lr 1.19e-04 | 24.5s/micro-step | peak_ram 14.7 GB
+Saved LoRA adapter to outputs/miril2b-lora (peak_ram=14.7 GB)
+step 81/174 | epoch 0.931 | loss 0.0295 | lr 1.18e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 82/174 | epoch 0.943 | loss 0.0401 | lr 1.16e-04 | 25.1s/micro-step | peak_ram 14.7 GB
+step 83/174 | epoch 0.954 | loss 0.0051 | lr 1.14e-04 | 25.8s/micro-step | peak_ram 14.7 GB
+step 84/174 | epoch 0.966 | loss 0.0051 | lr 1.12e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 85/174 | epoch 0.977 | loss 0.0005 | lr 1.10e-04 | 24.6s/micro-step | peak_ram 14.7 GB
+step 86/174 | epoch 0.989 | loss 0.0077 | lr 1.08e-04 | 25.0s/micro-step | peak_ram 14.7 GB
+step 87/174 | epoch 1.000 | loss 0.0344 | lr 1.07e-04 | 24.6s/micro-step | peak_ram 14.7 GB
+step 88/174 | epoch 1.011 | loss 0.0005 | lr 1.05e-04 | 24.3s/micro-step | peak_ram 14.7 GB
+step 89/174 | epoch 1.023 | loss 0.0108 | lr 1.03e-04 | 24.4s/micro-step | peak_ram 14.7 GB
+step 90/174 | epoch 1.034 | loss 0.0325 | lr 1.01e-04 | 25.4s/micro-step | peak_ram 14.7 GB
+step 91/174 | epoch 1.046 | loss 0.0671 | lr 9.91e-05 | 25.3s/micro-step | peak_ram 14.7 GB
+Time budget (150.0 min) reached at step 91; stopping training and saving the adapter.
+Saved LoRA adapter to outputs/miril2b-lora (peak_ram=14.7 GB)
+{"tag": "miril2b", "model": "MirilAI/Miril-Drone-2B-1", "steps": 91, "epochs_done": 1.046, "elapsed_seconds": 9025.3, "peak_ram_gb": 14.7, "stopped_by_budget": true}

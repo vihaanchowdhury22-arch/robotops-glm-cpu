@@ -1,0 +1,4 @@
+LoRA adapter for MirilAI/Miril-Drone-2B-1 (split parts; GitHub rejects files over 100 MB).
+Rejoin first, then load with peft on top of MirilAI/Miril-Drone-2B-1:
+  cat adapter_model.safetensors.part-* > adapter_model.safetensors
+  python finetune/vlm/evaluate_vlm.py --data dataset/dataset_heldout.jsonl --model MirilAI/Miril-Drone-2B-1 --adapter outputs/miril2b-lora --out results/miril2b_tuned_heldout.json

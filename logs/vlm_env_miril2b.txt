@@ -1,6 +1,7 @@
 == CPU ==
 CPU(s):                                  4
-Model name:                              AMD EPYC 9V74 80-Core Processor
+Model name:                              Intel(R) Xeon(R) 6973P-C
+CPU(s) scaling MHz:                      146%
 == MEM ==
                total        used        free      shared  buff/cache   available
 Mem:            15Gi       1.4Gi        10Gi        44Mi       3.9Gi        14Gi

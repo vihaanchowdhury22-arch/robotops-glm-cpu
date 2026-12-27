@@ -85,7 +85,7 @@ def load_model(model_id: str, device: str = "cpu", cpu_load: str = "4bit", dtype
 
     use_4bit = device == "cuda" or cpu_load == "4bit"
     bf16 = False
-    kwargs = dict(attn_implementation="sdpa")
+    base_kwargs = {}
     if device == "cuda":
         bf16 = torch.cuda.is_bf16_supported()
         compute_dtype = torch.bfloat16 if bf16 else torch.float16
@@ -95,7 +95,7 @@ def load_model(model_id: str, device: str = "cpu", cpu_load: str = "4bit", dtype
             bnb_4bit_use_double_quant=True,
             bnb_4bit_compute_dtype=compute_dtype,
         )
-        kwargs.update(quantization_config=bnb, dtype=compute_dtype, device_map="auto")
+        base_kwargs.update(quantization_config=bnb, dtype=compute_dtype, device_map="auto")
     elif use_4bit:
         compute_dtype = pick_cpu_dtype(dtype_pref)
         bnb = BitsAndBytesConfig(
@@ -104,24 +104,29 @@ def load_model(model_id: str, device: str = "cpu", cpu_load: str = "4bit", dtype
             bnb_4bit_use_double_quant=True,
             bnb_4bit_compute_dtype=compute_dtype,
         )
-        kwargs.update(quantization_config=bnb, dtype=compute_dtype, device_map={"": "cpu"})
+        base_kwargs.update(quantization_config=bnb, dtype=compute_dtype, device_map={"": "cpu"})
     else:
         compute_dtype = torch.float32 if cpu_load == "float32" else torch.bfloat16
-        kwargs.update(dtype=compute_dtype)
+        base_kwargs.update(dtype=compute_dtype)
 
+    # Gemma-4 (audio tower) rejects sdpa and needs eager attention; try both.
+    attn_order = ["eager", "sdpa"] if "gemma" in model_id.lower() or "miril" in model_id.lower() else ["sdpa", "eager"]
     errors = []
     model = None
     for cls_name, cls in (
         ("AutoModelForMultimodalLM", AutoModelForMultimodalLM),
         ("AutoModelForImageTextToText", AutoModelForImageTextToText),
     ):
-        try:
-            model = cls.from_pretrained(model_id, **kwargs)
-            print(f"loaded with {cls_name}", flush=True)
+        for attn in attn_order:
+            try:
+                model = cls.from_pretrained(model_id, attn_implementation=attn, **base_kwargs)
+                print(f"loaded with {cls_name} (attn={attn})", flush=True)
+                break
+            except Exception as exc:  # try the next attention impl / auto class
+                errors.append(f"{cls_name}/{attn}: {type(exc).__name__}: {exc}")
+                print(f"load with {cls_name}/{attn} failed: {type(exc).__name__}: {exc}", flush=True)
+        if model is not None:
             break
-        except Exception as exc:  # try the next auto class
-            errors.append(f"{cls_name}: {type(exc).__name__}: {exc}")
-            print(f"load with {cls_name} failed: {type(exc).__name__}: {exc}", flush=True)
     if model is None:
         raise SystemExit("Could not load model:\n" + "\n".join(errors))
     if device == "cpu" and not use_4bit:
